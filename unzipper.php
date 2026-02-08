@@ -301,122 +301,433 @@ class Zipper {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>File Unzipper + Zipper</title>
+  <title>Zynex Apparel | Wholesale Shirt Catalogue</title>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style type="text/css">
-    <!--
+    :root {
+      color-scheme: light;
+      --base: #ffffff;
+      --ink: #0f1a24;
+      --muted: #5f6b76;
+      --accent: #1d2b3a;
+      --accent-light: #f3f5f7;
+      --border: #e5e8ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      line-height: 150%;
-    }
-
-    label {
-      display: block;
-      margin-top: 20px;
-    }
-
-    fieldset {
-      border: 0;
-      background-color: #EEE;
-      margin: 10px 0 10px 0;
-    }
-
-    .select {
-      padding: 5px;
-      font-size: 110%;
-    }
-
-    .status {
       margin: 0;
-      margin-bottom: 20px;
-      padding: 10px;
-      font-size: 80%;
-      background: #EEE;
-      border: 1px dotted #DDD;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--base);
+      line-height: 1.6;
     }
 
-    .status--ERROR {
-      background-color: red;
-      color: white;
-      font-size: 120%;
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 12px;
     }
 
-    .status--SUCCESS {
-      background-color: green;
-      font-weight: bold;
-      color: white;
-      font-size: 120%
-    }
-
-    .small {
-      font-size: 0.7rem;
-      font-weight: normal;
-    }
-
-    .version {
-      font-size: 80%;
-    }
-
-    .form-field {
-      border: 1px solid #AAA;
-      padding: 8px;
-      width: 280px;
-    }
-
-    .info {
-      margin-top: 0;
-      font-size: 80%;
-      color: #777;
-    }
-
-    .submit {
-      background-color: #378de5;
-      border: 0;
-      color: #ffffff;
-      font-size: 15px;
-      padding: 10px 24px;
-      margin: 20px 0 20px 0;
+    a {
+      color: inherit;
       text-decoration: none;
     }
 
-    .submit:hover {
-      background-color: #2c6db2;
-      cursor: pointer;
+    .container {
+      width: min(1140px, 90%);
+      margin: 0 auto;
+      padding: 0 0 80px;
     }
-    -->
+
+    header {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand strong {
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 70px 0 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 1.05rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 32px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grid.five {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(15, 26, 36, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      margin: 12px 0 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .category {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--accent-light);
+      padding: 24px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .category span {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+
+    .contact {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact .button {
+      border-color: #fff;
+    }
+
+    footer {
+      padding: 24px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .grid.three,
+      .grid.four,
+      .grid.five {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid.three,
+      .grid.four,
+      .grid.five {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-<p class="status status--<?php echo strtoupper(key($GLOBALS['status'])); ?>">
-  Status: <?php echo reset($GLOBALS['status']); ?><br/>
-  <span class="small">Processing Time: <?php echo $time; ?> seconds</span>
-</p>
-<form action="" method="POST">
-  <fieldset>
-    <h1>Archive Unzipper</h1>
-    <label for="zipfile">Select .zip or .rar archive or .gz file you want to extract:</label>
-    <select name="zipfile" size="1" class="select">
-      <?php foreach ($unzipper->zipfiles as $zip) {
-        echo "<option>$zip</option>";
-      }
-      ?>
-    </select>
-    <label for="extpath">Extraction path (optional):</label>
-    <input type="text" name="extpath" class="form-field" />
-    <p class="info">Enter extraction path without leading or trailing slashes (e.g. "mypath"). If left empty current directory will be used.</p>
-    <input type="submit" name="dounzip" class="submit" value="Unzip Archive"/>
-  </fieldset>
+  <header>
+    <div class="container brand">
+      <strong>ZYNEX APPAREL</strong>
+      <nav class="nav">
+        <span>Men</span>
+        <span>Kids</span>
+        <span>Bulk Enquiries</span>
+      </nav>
+    </div>
+  </header>
 
-  <fieldset>
-    <h1>Archive Zipper</h1>
-    <label for="zippath">Path that should be zipped (optional):</label>
-    <input type="text" name="zippath" class="form-field" />
-    <p class="info">Enter path to be zipped without leading or trailing slashes (e.g. "zippath"). If left empty current directory will be used.</p>
-    <input type="submit" name="dozip" class="submit" value="Zip Archive"/>
-  </fieldset>
-</form>
-<p class="version">Unzipper version: <?php echo VERSION; ?></p>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Wholesale-ready woven shirts for buyers who need style, scale, and trust.</h1>
+        <p>Curated men’s and kids’ shirt collections in the mid-premium range, supplied in bulk with consistent sizing and dependable availability.</p>
+        <div class="cta-group">
+          <a class="button primary" href="#collection">View Collection</a>
+          <a class="button secondary" href="#contact">Contact for Bulk Orders</a>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Men and kids wearing premium shirts">
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About Zynex Apparel</h2>
+      <p class="section-subtitle">Zynex Apparel is a wholesale seller focused on reliable shirt sourcing for fashion buyers. We bring trend-driven woven styles with consistent quality, making it easy for buyers to select ready collections or match specific requirements.</p>
+      <div class="grid three">
+        <div class="card">
+          <span class="tag">Wholesale Focus</span>
+          <h3>Made for bulk buyers</h3>
+          <p class="muted">We work only in bulk, supporting retailers and export traders with steady supply and clear communication.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Fashion-Led</span>
+          <h3>Trend-aware assortments</h3>
+          <p class="muted">Season-ready palettes, fits, and prints that align with market demand.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Consistency</span>
+          <h3>Reliable repeat orders</h3>
+          <p class="muted">We prioritize uniform sizing, dependable finishing, and stable quality across batches.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection">
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-subtitle">Wholesale-ready shirt collections designed for consistent bulk supply across men’s and kids’ categories.</p>
+      <div class="grid three">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80" alt="Men's woven shirts">
+          <h3>Men’s Woven Shirts</h3>
+          <p class="muted">Formal and casual collections with clean patterns, classic fits, and market-ready colors.</p>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Kids' woven shirts">
+          <h3>Kids’ Woven Shirts</h3>
+          <p class="muted">Comfort-driven woven shirts in coordinated prints and everyday-ready palettes.</p>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Wholesale ready styles">
+          <h3>Ready Styles</h3>
+          <p class="muted">Quick selection of bulk-friendly styles with consistent sizing and minimum reorder friction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2 class="section-title">Why Choose Zynex Apparel</h2>
+      <p class="section-subtitle">A wholesale partner focused on quality, clarity, and long-term business.</p>
+      <div class="grid four">
+        <div class="card">
+          <h3>Trend-relevant collections</h3>
+          <p class="muted">Up-to-date silhouettes and print stories that help you sell with confidence.</p>
+        </div>
+        <div class="card">
+          <h3>Reliable bulk availability</h3>
+          <p class="muted">Planned assortments ready for larger orders and steady repeat demand.</p>
+        </div>
+        <div class="card">
+          <h3>Clean finishing standards</h3>
+          <p class="muted">Sharp collars, clean stitching, and a polished hand-feel.</p>
+        </div>
+        <div class="card">
+          <h3>Transparent communication</h3>
+          <p class="muted">Clear timelines, requirements, and updates throughout the order cycle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <h2 class="section-title">Product Categories</h2>
+      <p class="section-subtitle">Browse the core segments that buyers use for quick reference and bulk selection.</p>
+      <div class="grid three">
+        <div class="category">
+          <span>Men’s Formal Shirts</span>
+          <p class="muted">Structured fits, classic colors, and polished details.</p>
+          <span class="tag">View styles →</span>
+        </div>
+        <div class="category">
+          <span>Men’s Casual / Printed Shirts</span>
+          <p class="muted">Everyday prints, relaxed fits, and trend-led palettes.</p>
+          <span class="tag">View styles →</span>
+        </div>
+        <div class="category">
+          <span>Kids’ Shirts</span>
+          <p class="muted">Comfort-first fabrics with coordinated prints.</p>
+          <span class="tag">View styles →</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="quality">
+      <h2 class="section-title">Quality &amp; Trust</h2>
+      <p class="section-subtitle">Focused on consistent quality and dependable wholesale supply.</p>
+      <div class="grid three">
+        <div class="card">
+          <h3>Fabric selection standards</h3>
+          <p class="muted">Hand-feel, GSM checks, and colorfastness aligned with mid-premium expectations.</p>
+        </div>
+        <div class="card">
+          <h3>Size consistency</h3>
+          <p class="muted">Clear size specs for men and kids, maintained across bulk orders.</p>
+        </div>
+        <div class="card">
+          <h3>Finishing &amp; packing care</h3>
+          <p class="muted">Neat stitching, collar checks, and clean folding for bulk dispatch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2 class="section-title">Our Product Development Process</h2>
+      <p class="section-subtitle">From selection to dispatch — a streamlined wholesale process.</p>
+      <div class="grid five">
+        <div class="card">
+          <h3>Fabric Selection</h3>
+          <p class="muted">Curated fabrics matched to the intended category and price band.</p>
+        </div>
+        <div class="card">
+          <h3>Design &amp; Style Curation</h3>
+          <p class="muted">Market-led colors, prints, and fits selected for bulk-ready ranges.</p>
+        </div>
+        <div class="card">
+          <h3>Stitching &amp; Finishing</h3>
+          <p class="muted">Clean finishing checks to ensure a polished wholesale presentation.</p>
+        </div>
+        <div class="card">
+          <h3>Quality Check</h3>
+          <p class="muted">Inspection for sizing accuracy, stitching neatness, and overall appearance.</p>
+        </div>
+        <div class="card">
+          <h3>Packing &amp; Dispatch</h3>
+          <p class="muted">Order-wise packing for easier distribution and warehouse handling.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <h2>Contact / How to Work With Us</h2>
+          <p class="muted">For bulk enquiries, style details, and pricing — connect directly with our team.</p>
+          <p class="muted">WhatsApp: +91 98765 43210<br>Phone: +91 98765 43210<br>Email: sales@zynexapparel.com<br>Location: Tiruppur, Tamil Nadu</p>
+        </div>
+        <div class="cta-group">
+          <a class="button primary" href="https://wa.me/919876543210">WhatsApp for Bulk Orders</a>
+          <a class="button secondary" href="tel:+919876543210">Call Sales Team</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Mid-premium wholesale shirts for men and kids. Catalogue-first, conversation-second.</p>
+    </div>
+  </footer>
 </body>
 </html>
